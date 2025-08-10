@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>QR DANA — ZERO STORE⚡</title>
+<style>
+    :root{
+        --bg:#121212; --card:#1f1f1f; --muted:#bfbfbf; --accent:#00a0e1;
+    }
+    body{
+        margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background:linear-gradient(180deg,#0f0f0f,#202020); color:#fff;
+        display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;
+    }
+    .wrap{
+        width:100%; max-width:420px; background:var(--card); border-radius:14px; padding:20px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.6); text-align:center;
+    }
+    h1{ margin:0; font-size:1.2rem; letter-spacing:0.6px; color:var(--accent) }
+    p.lead{ margin:8px 0 18px; color:var(--muted); font-size:0.95rem }
+    .qr-img{ width:220px; height:220px; border-radius:10px; background:#fff; display:block; margin:0 auto 12px; box-shadow:0 6px 18px rgba(0,0,0,0.5) }
+    .info{ display:flex; gap:8px; align-items:center; justify-content:center; margin-bottom:12px }
+    .number{ font-weight:700; color:#fff; background:rgba(255,255,255,0.03); padding:8px 12px; border-radius:8px }
+    .note{ font-size:0.9rem; color:var(--muted) }
+    .row{ display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap }
+    button, a.btn{
+        border:0; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600;
+    }
+    .copy{ background:var(--accent); color:#012; }
+    .download{ background:#2b2b2b; color:var(--muted); border:1px solid rgba(255,255,255,0.04) }
+    .small{ font-size:0.85rem; color:var(--muted); margin-top:10px }
+    @media (max-width:420px){ .qr-img{ width:180px; height:180px } }
+</style>
+</head>
+<body>
+<div class="wrap" role="main" aria-labelledby="title">
+    <h1 id="title">ZERO STORE⚡ — QR DANA</h1>
+    <p class="lead">Pembayaran nasional — Scan atau unduh QR untuk melakukan pembayaran via DANA</p>
+
+    <!-- QR image (generated via API) -->
+    <img id="qr" class="qr-img" src="" alt="QR DANA 085606123943 — Pembayaran nasional">
+
+    <div class="info">
+        <div class="number" id="number">085606123943</div>
+    </div>
+
+    <div class="note" id="note">Keterangan: Pembayaran nasional</div>
+
+    <div class="row">
+        <button class="copy" id="copyBtn" title="Salin nomor">Salin Nomor</button>
+        <a id="downloadBtn" class="btn download" download="QR_DANA_085606123943.png">Unduh QR</a>
+    </div>
+
+    <div class="small">Jika scanner gagal langsung dari aplikasi, simpan gambar lalu gunakan fitur 'Scan from image' di aplikasi DANA.</div>
+</div>
+
+<script>
+(() => {
+    const number = "085606123943";
+    const label = "Pembayaran nasional";
+
+    // Data yang akan dimasukkan ke QR
+    // Kita gunakan format teks: "DANA|085606123943|Pembayaran nasional"
+    // (Bersifat informatif — jika butuh URI aplikasi khusus, beri tahu agar dibuat)
+    const qrData = `DANA|${number}|${label}`;
+
+    // URL generator (api.qrserver.com)
+    const qrSize = "400x400";
+    const api = "https://api.qrserver.com/v1/create-qr-code/";
+    const qrUrl = api + "?size=" + qrSize + "&data=" + encodeURIComponent(qrData);
+
+    // Tampilkan QR
+    const img = document.getElementById("qr");
+    img.src = qrUrl;
+    img.alt = `QR DANA ${number} — ${label}`;
+
+    // Siapkan tombol unduh (link langsung ke image)
+    const downloadBtn = document.getElementById("downloadBtn");
+    downloadBtn.href = qrUrl;
+
+    // Salin nomor ke clipboard
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(number);
+            alert("Nomor DANA tersalin: " + number);
+        } catch (e) {
+            alert("Gagal menyalin. Silakan salin secara manual: " + number);
+        }
+    });
+})();
+</script>
+</body>
+</html>
